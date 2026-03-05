@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id              Int      @id @default(autoincrement())
+  companyName     String
+  type            String?
+  address         String?
+  phone           String?
+  website         String?
+  rating          Float?
+  reviewsCount    Int?
+  googleMapsUrl   String?
+  qualification   String
+  reason          String?
+  approach        String?
+  status          String   @default("PENDING") // PENDING, CONTACTED, NEGOTIATING, CLOSED
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
